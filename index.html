@@ -12,31 +12,45 @@
         }
       } catch (_) {}
     </script>
-    <title>Kush Kumar</title>
+    <title>Kush Kumar — Software Engineer</title>
     <meta
       name="description"
-      content="Kush Kumar — independent builder of OpenKoin, DigiRoutes, Batiyoun, and developer tools."
+      content="Kush Kumar (@sudoinitialize) — Software Engineer focused on backend systems, offline-first mobile apps, full-stack web, and DevOps."
     />
-    <meta property="og:title" content="Kush Kumar" />
+    <meta property="og:title" content="Kush Kumar — Software Engineer" />
     <meta
       property="og:description"
-      content="Independent builder of apps, backend systems, and open-source tools."
+      content="Engineering focus, verified tech stack, and links for Kush Kumar (@sudoinitialize)."
     />
+    <meta property="og:image" content="https://kushkumarkashyap7280.github.io/avatar.jpg" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://kushkumarkashyap7280.github.io/" />
     <style>
       :root {
         color-scheme: light dark;
-        --bg: light-dark(#f8f9fb, #0c0e12);
-        --surface: light-dark(#ffffff, #14171e);
-        --surface-2: light-dark(#eef1f5, #1b2029);
-        --ink: light-dark(#111318, #eef1f5);
-        --ink-muted: light-dark(#565f70, #9aa4b6);
-        --border: light-dark(#e4e8ef, #232936);
+        --bg: light-dark(#f6f7f9, #0b0d11);
+        --surface: light-dark(#ffffff, #12161d);
+        --surface-2: light-dark(#eef1f5, #191f29);
+        --ink: light-dark(#101318, #edf0f5);
+        --ink-muted: light-dark(#525b6c, #99a3b5);
+        --border: light-dark(#e2e6ed, #222936);
         --accent: light-dark(#0f766e, #5eead4);
-        --accent-soft: light-dark(#e6f6f4, #102a2a);
-        --radius: 16px;
-        --max: 780px;
+        --accent-soft: light-dark(#e6f5f3, #0e2929);
+        --chip: light-dark(#f0f2f6, #1b212c);
+        --shadow: light-dark(
+          0 1px 2px rgba(15, 23, 42, 0.04), 0 12px 32px rgba(15, 23, 42, 0.06),
+          0 1px 2px rgba(0, 0, 0, 0.4), 0 14px 36px rgba(0, 0, 0, 0.32)
+        );
+        --radius: 18px;
+        --max: 980px;
+
+        /* Language bar palette */
+        --lang-ts: #3178c6;
+        --lang-js: #eab308;
+        --lang-dart: #0284c7;
+        --lang-cpp: #64748b;
+        --lang-py: #16a34a;
+        --lang-other: #94a3b8;
       }
 
       :root:has(> head > meta[name="color-scheme"][content="dark"]) {
@@ -50,6 +64,10 @@
       *::before,
       *::after {
         box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
       }
 
       body {
@@ -72,30 +90,75 @@
         margin-inline: auto;
       }
 
-      header.top {
+      /* Header */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: color-mix(in srgb, var(--bg) 85%, transparent);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding: 1.5rem 0;
+        min-height: 62px;
+        gap: 1rem;
       }
 
       .brand {
         font-weight: 700;
+        font-size: 1rem;
         letter-spacing: -0.02em;
-        font-size: 0.98rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .brand-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--accent);
+      }
+
+      .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 0.35rem;
+      }
+
+      .nav-link {
+        font-size: 0.9rem;
+        color: var(--ink-muted);
+        padding: 0.4rem 0.72rem;
+        border-radius: 999px;
+        transition: color 0.15s ease, background 0.15s ease;
+      }
+
+      .nav-link:hover,
+      .nav-link:focus-visible {
+        color: var(--ink);
+        background: var(--surface-2);
+        outline: none;
       }
 
       .theme-toggle {
+        margin-left: 0.25rem;
+        width: 36px;
+        height: 36px;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        width: 36px;
-        height: 36px;
         border-radius: 999px;
         border: 1px solid var(--border);
         background: var(--surface);
         color: var(--ink);
         cursor: pointer;
+        transition: border-color 0.15s ease, background 0.15s ease;
       }
 
       .theme-toggle:hover,
@@ -142,239 +205,638 @@
         display: none;
       }
 
+      /* Hero */
       .hero {
-        padding: clamp(2.5rem, 6vw, 4.5rem) 0 2.5rem;
+        display: grid;
+        grid-template-columns: 1.35fr 0.65fr;
+        align-items: center;
+        gap: clamp(1.75rem, 4vw, 3.25rem);
+        padding: clamp(2.75rem, 6vw, 4.75rem) 0 clamp(2rem, 4vw, 3rem);
+      }
+
+      .eyebrow {
+        display: inline-block;
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--accent);
+        background: var(--accent-soft);
+        padding: 0.28rem 0.75rem;
+        border-radius: 999px;
+        margin-bottom: 1rem;
       }
 
       h1 {
         margin: 0 0 0.75rem;
-        font-size: clamp(2.1rem, 1.4rem + 2.8vw, 3.2rem);
-        letter-spacing: -0.035em;
-        line-height: 1.08;
+        font-size: clamp(2.2rem, 1.5rem + 2.8vw, 3.5rem);
+        letter-spacing: -0.04em;
+        line-height: 1.06;
       }
 
-      .tagline {
-        margin: 0 0 1.6rem;
+      .lead {
+        margin: 0 0 1.5rem;
         color: var(--ink-muted);
-        font-size: clamp(1rem, 0.96rem + 0.3vw, 1.12rem);
-        max-width: 52ch;
+        font-size: clamp(1rem, 0.96rem + 0.35vw, 1.14rem);
+        max-width: 54ch;
       }
 
-      .links {
+      .actions {
         display: flex;
         flex-wrap: wrap;
-        gap: 0.55rem;
+        gap: 0.6rem;
       }
 
-      .pill {
+      .btn {
         display: inline-flex;
         align-items: center;
-        padding: 0.5rem 0.95rem;
+        gap: 0.45rem;
+        padding: 0.56rem 1rem;
         border-radius: 999px;
-        font-size: 0.88rem;
+        font-size: 0.9rem;
         font-weight: 500;
         border: 1px solid var(--border);
         background: var(--surface);
-        transition: border-color 0.15s ease, background 0.15s ease;
+        color: var(--ink);
+        transition: border-color 0.15s ease, background 0.15s ease,
+          transform 0.15s ease;
       }
 
-      .pill:hover,
-      .pill:focus-visible {
+      .btn:hover,
+      .btn:focus-visible {
         border-color: var(--accent);
         background: var(--surface-2);
+        transform: translateY(-1px);
         outline: none;
       }
 
-      .pill.primary {
+      .btn.primary {
         background: var(--accent);
         border-color: var(--accent);
         color: light-dark(#ffffff, #09201e);
         font-weight: 600;
       }
 
-      h2 {
-        margin: 0 0 1rem;
-        font-size: 0.82rem;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
-        color: var(--ink-muted);
-        font-weight: 700;
+      .btn.primary:hover,
+      .btn.primary:focus-visible {
+        filter: brightness(1.06);
+        background: var(--accent);
       }
 
-      .list {
+      .portrait-wrap {
+        justify-self: end;
+        width: min(100%, 280px);
+      }
+
+      .portrait {
+        display: block;
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+        object-position: center top;
+        border-radius: 26px;
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow);
+        background: var(--surface-2);
+      }
+
+      /* Sections */
+      section {
+        padding: clamp(1.75rem, 3.5vw, 2.75rem) 0;
+      }
+
+      .section-head {
+        margin-bottom: 1.25rem;
+      }
+
+      h2 {
+        margin: 0;
+        font-size: clamp(1.28rem, 1.08rem + 0.9vw, 1.6rem);
+        letter-spacing: -0.025em;
+      }
+
+      .section-sub {
+        margin: 0.25rem 0 0;
+        color: var(--ink-muted);
+        font-size: 0.93rem;
+      }
+
+      /* Snapshot metrics */
+      .metrics {
         display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
         gap: 0.85rem;
       }
 
-      .item {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 0.75rem 1.25rem;
-        padding: 1.1rem 1.25rem;
-        background: var(--surface);
-        border: 1px solid var(--border);
+      .metric {
+        padding: 1.1rem 1.2rem;
         border-radius: var(--radius);
-        transition: border-color 0.15s ease, transform 0.15s ease;
+        border: 1px solid var(--border);
+        background: var(--surface);
       }
 
-      .item:hover,
-      .item:focus-within {
-        border-color: var(--accent);
-        transform: translateY(-1px);
+      .metric strong {
+        display: block;
+        font-size: 1.55rem;
+        line-height: 1.2;
+        letter-spacing: -0.03em;
       }
 
-      .item-main h3 {
-        margin: 0 0 0.2rem;
-        font-size: 1.04rem;
-        letter-spacing: -0.01em;
+      .metric span {
+        color: var(--ink-muted);
+        font-size: 0.85rem;
       }
 
-      .item-main p {
+      /* Engineering focus cards */
+      .focus-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 0.95rem;
+      }
+
+      .card {
+        padding: 1.25rem;
+        border-radius: var(--radius);
+        border: 1px solid var(--border);
+        background: var(--surface);
+        box-shadow: var(--shadow);
+        display: grid;
+        gap: 0.55rem;
+        align-content: start;
+      }
+
+      .card-icon {
+        width: 38px;
+        height: 38px;
+        border-radius: 12px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--accent-soft);
+        color: var(--accent);
+        margin-bottom: 0.15rem;
+      }
+
+      .card h3 {
+        margin: 0;
+        font-size: 1.02rem;
+        letter-spacing: -0.015em;
+      }
+
+      .card p {
         margin: 0;
         color: var(--ink-muted);
         font-size: 0.9rem;
       }
 
-      .item-links {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.85rem;
-        font-size: 0.86rem;
-        font-weight: 600;
-        color: var(--accent);
+      /* Language breakdown bar */
+      .lang-panel {
+        padding: 1.3rem;
+        border-radius: var(--radius);
+        border: 1px solid var(--border);
+        background: var(--surface);
       }
 
-      .item-links a:hover {
-        text-decoration: underline;
-      }
-
-      .badge {
-        display: inline-block;
-        margin-left: 0.45rem;
-        padding: 0.14rem 0.5rem;
+      .lang-bar {
+        display: flex;
+        height: 12px;
         border-radius: 999px;
-        font-size: 0.7rem;
-        font-weight: 600;
-        vertical-align: middle;
-        background: var(--accent-soft);
-        color: var(--accent);
+        overflow: hidden;
+        background: var(--surface-2);
+        gap: 2px;
+        margin-bottom: 1rem;
       }
 
-      footer {
-        margin-top: 3rem;
-        padding: 1.5rem 0 2.5rem;
-        border-top: 1px solid var(--border);
+      .lang-bar span {
+        display: block;
+        height: 100%;
+      }
+
+      .lang-legend {
         display: flex;
         flex-wrap: wrap;
-        justify-content: space-between;
-        gap: 0.75rem;
-        font-size: 0.86rem;
+        gap: 0.7rem 1.2rem;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        font-size: 0.87rem;
+      }
+
+      .lang-legend li {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+      }
+
+      .swatch {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        display: inline-block;
+      }
+
+      .pct {
         color: var(--ink-muted);
       }
 
-      footer a:hover {
+      /* Tech Stack Grid */
+      .stack-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 0.95rem;
+      }
+
+      .stack-card {
+        padding: 1.2rem 1.25rem;
+        border-radius: var(--radius);
+        border: 1px solid var(--border);
+        background: var(--surface);
+      }
+
+      .stack-card h3 {
+        margin: 0 0 0.75rem;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 0.07em;
+        color: var(--ink-muted);
+      }
+
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.42rem;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      .chips li {
+        padding: 0.3rem 0.68rem;
+        border-radius: 999px;
+        background: var(--chip);
         color: var(--ink);
+        font-size: 0.84rem;
+        font-weight: 500;
+      }
+
+      /* Footer */
+      .site-footer {
+        margin-top: 2.5rem;
+        padding: 1.75rem 0 2.75rem;
+        border-top: 1px solid var(--border);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        font-size: 0.88rem;
+        color: var(--ink-muted);
+      }
+
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+
+      .footer-links a:hover {
+        color: var(--ink);
+      }
+
+      @media (max-width: 720px) {
+        .hero {
+          grid-template-columns: 1fr;
+          text-align: left;
+        }
+        .portrait-wrap {
+          order: -1;
+          justify-self: start;
+          width: 140px;
+        }
+        .portrait {
+          border-radius: 22px;
+        }
+        .nav-link {
+          display: none;
+        }
       }
     </style>
   </head>
   <body>
-    <div class="container">
-      <header class="top">
-        <a class="brand" href="#top">kush.</a>
-        <button
-          id="themeToggle"
-          class="theme-toggle"
-          type="button"
-          aria-label="Toggle color theme"
-        >
-          <span class="icon-to-dark" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
-            </svg>
-            <span class="sr-only">Switch to dark theme</span>
-          </span>
-          <span class="icon-to-light" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="4" />
-              <path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2m-17.07 7.07 1.41-1.41m11.32-11.32 1.41-1.41" />
-            </svg>
-            <span class="sr-only">Switch to light theme</span>
-          </span>
-        </button>
-      </header>
+    <header class="site-header">
+      <div class="container nav">
+        <a class="brand" href="#top">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>Kush Kumar</span>
+        </a>
+        <nav class="nav-right" aria-label="Primary">
+          <a class="nav-link" href="#engineering">Engineering</a>
+          <a class="nav-link" href="#stack">Tech Stack</a>
+          <a class="nav-link" href="#connect">Connect</a>
+          <button
+            id="themeToggle"
+            class="theme-toggle"
+            type="button"
+            aria-label="Toggle color theme"
+          >
+            <span class="icon-to-dark" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+              </svg>
+              <span class="sr-only">Switch to dark theme</span>
+            </span>
+            <span class="icon-to-light" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2m-17.07 7.07 1.41-1.41m11.32-11.32 1.41-1.41" />
+              </svg>
+              <span class="sr-only">Switch to light theme</span>
+            </span>
+          </button>
+        </nav>
+      </div>
+    </header>
 
-      <main id="top">
-        <section class="hero">
+    <main id="top" class="container">
+      <!-- Hero -->
+      <section class="hero">
+        <div>
+          <span class="eyebrow">Software Engineer &middot; @sudoinitialize</span>
           <h1>Kush Kumar</h1>
-          <p class="tagline">
-            I design and build apps, backend systems, and developer tools from
-            scratch — privacy-first, clean, and built to ship.
+          <p class="lead">
+            I engineer backend systems, offline-first mobile apps, full-stack
+            web platforms, and automated DevOps pipelines. Clean architecture,
+            strong defaults, built to ship.
           </p>
-          <div class="links">
-            <a class="pill primary" href="https://github.com/kushkumarkashyap7280">GitHub Profile</a>
-            <a class="pill" href="https://www.youtube.com/@sudoinitialize">YouTube</a>
-            <a class="pill" href="https://linkedin.com/in/kush-kumar-b10020302">LinkedIn</a>
-            <a class="pill" href="https://x.com/kkk7280">X</a>
-            <a class="pill" href="https://instagram.com/sudoinitialize">Instagram</a>
-            <a class="pill" href="mailto:kushkumarking098765@gmail.com">Email</a>
+          <div class="actions">
+            <a class="btn primary" href="https://github.com/kushkumarkashyap7280">
+              GitHub Profile
+            </a>
+            <a class="btn" href="https://www.youtube.com/@sudoinitialize">
+              YouTube
+            </a>
+            <a class="btn" href="https://linkedin.com/in/kush-kumar-b10020302">
+              LinkedIn
+            </a>
+            <a class="btn" href="https://x.com/kkk7280">X</a>
+            <a class="btn" href="https://instagram.com/sudoinitialize">
+              Instagram
+            </a>
+            <a class="btn" href="mailto:kushkumarking098765@gmail.com">
+              Email
+            </a>
           </div>
-        </section>
+        </div>
+        <div class="portrait-wrap">
+          <img
+            class="portrait"
+            src="avatar.jpg"
+            alt="Portrait of Kush Kumar"
+            width="280"
+            height="280"
+            fetchpriority="high"
+          />
+        </div>
+      </section>
 
-        <section aria-labelledby="projects-heading">
-          <h2 id="projects-heading">Built by me</h2>
-          <div class="list">
-            <article class="item">
-              <div class="item-main">
-                <h3>OpenKoin <span class="badge">v0.0.1</span></h3>
-                <p>100% offline-first Android expense manager &amp; budget app.</p>
-              </div>
-              <div class="item-links">
-                <a href="https://kushkumarkashyap7280.github.io/openkoin/">Website</a>
-                <a href="https://github.com/kushkumarkashyap7280/openkoin">GitHub</a>
-              </div>
-            </article>
-
-            <article class="item">
-              <div class="item-main">
-                <h3>DigiRoutes</h3>
-                <p>Save and share exact 4&times;4 m locations via QR, code, or URL.</p>
-              </div>
-              <div class="item-links">
-                <a href="https://github.com/kushkumarkashyap7280/digiroutes_app">App</a>
-                <a href="https://github.com/kushkumarkashyap7280/digiroute">Web</a>
-              </div>
-            </article>
-
-            <article class="item">
-              <div class="item-main">
-                <h3>Batiyoun</h3>
-                <p>End-to-end encrypted real-time messaging platform.</p>
-              </div>
-              <div class="item-links">
-                <a href="https://github.com/kushkumarkashyap7280/batiyoun">GitHub</a>
-              </div>
-            </article>
-
-            <article class="item">
-              <div class="item-main">
-                <h3>kush-e2e</h3>
-                <p>ECDH + AES-256-GCM encryption package for npm.</p>
-              </div>
-              <div class="item-links">
-                <a href="https://www.npmjs.com/package/kush-e2e">npm</a>
-              </div>
-            </article>
+      <!-- Verified Snapshot -->
+      <section aria-label="Engineering snapshot">
+        <div class="metrics">
+          <div class="metric">
+            <strong>75</strong>
+            <span>Repositories audited</span>
           </div>
-        </section>
-      </main>
+          <div class="metric">
+            <strong>4.5M+</strong>
+            <span>Bytes of TypeScript</span>
+          </div>
+          <div class="metric">
+            <strong>1.6M+</strong>
+            <span>Bytes of Dart / Flutter</span>
+          </div>
+          <div class="metric">
+            <strong>1.0M+</strong>
+            <span>Bytes of Python</span>
+          </div>
+        </div>
+      </section>
 
-      <footer>
-        <span>&copy; <span id="year">2026</span> Kush Kumar · @sudoinitialize</span>
-        <a href="https://github.com/kushkumarkashyap7280">github.com/kushkumarkashyap7280</a>
-      </footer>
-    </div>
+      <!-- Engineering Focus -->
+      <section id="engineering" aria-labelledby="eng-heading">
+        <div class="section-head">
+          <h2 id="eng-heading">Engineering Focus</h2>
+          <p class="section-sub">
+            Core disciplines across backend, mobile, web, and infrastructure.
+          </p>
+        </div>
+        <div class="focus-grid">
+          <article class="card">
+            <span class="card-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="6" rx="2" />
+                <rect x="2" y="15" width="20" height="6" rx="2" />
+                <path d="M6 6h.01M6 18h.01M12 9v6" />
+              </svg>
+            </span>
+            <h3>Backend &amp; APIs</h3>
+            <p>
+              Layered service architecture with Node.js, Express, and FastAPI.
+              Real-time messaging, validation schemas, auth flows, and caching.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="card-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="5" y="2" width="14" height="20" rx="2" />
+                <path d="M12 18h.01" />
+              </svg>
+            </span>
+            <h3>Offline-First Mobile</h3>
+            <p>
+              Flutter and Dart apps backed by local SQLite/Drift and Hive
+              storage, Riverpod state management, and biometric authentication.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="card-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6" />
+                <polyline points="8 6 2 12 8 18" />
+              </svg>
+            </span>
+            <h3>Full-Stack Web &amp; Desktop</h3>
+            <p>
+              TypeScript-first interfaces built with Next.js, React, Tailwind
+              CSS, Vite, TanStack Query, Redux Toolkit, and Electron.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="card-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2 2 7l10 5 10-5-10-5Z" />
+                <path d="m2 17 10 5 10-5" />
+                <path d="m2 12 10 5 10-5" />
+              </svg>
+            </span>
+            <h3>DevOps &amp; Security</h3>
+            <p>
+              Containerized deployments with Docker, CI/CD pipelines via GitHub
+              Actions, automated testing, JWT, bcrypt, and E2E encryption.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Language Distribution -->
+      <section aria-labelledby="lang-heading">
+        <div class="section-head">
+          <h2 id="lang-heading">Language Breakdown</h2>
+          <p class="section-sub">
+            Aggregated by source bytes across 75 owned GitHub repositories.
+          </p>
+        </div>
+        <div class="lang-panel">
+          <div class="lang-bar" role="img" aria-label="Language distribution: TypeScript 36.0%, JavaScript 23.1%, Dart 12.8%, C++ 9.0%, Python 8.4%, Other 10.7%">
+            <span style="width: 36.0%; background: var(--lang-ts)"></span>
+            <span style="width: 23.1%; background: var(--lang-js)"></span>
+            <span style="width: 12.8%; background: var(--lang-dart)"></span>
+            <span style="width: 9.0%; background: var(--lang-cpp)"></span>
+            <span style="width: 8.4%; background: var(--lang-py)"></span>
+            <span style="width: 10.7%; background: var(--lang-other)"></span>
+          </div>
+          <ul class="lang-legend">
+            <li><span class="swatch" style="background: var(--lang-ts)"></span>TypeScript <span class="pct">36.0%</span></li>
+            <li><span class="swatch" style="background: var(--lang-js)"></span>JavaScript <span class="pct">23.1%</span></li>
+            <li><span class="swatch" style="background: var(--lang-dart)"></span>Dart <span class="pct">12.8%</span></li>
+            <li><span class="swatch" style="background: var(--lang-cpp)"></span>C++ <span class="pct">9.0%</span></li>
+            <li><span class="swatch" style="background: var(--lang-py)"></span>Python <span class="pct">8.4%</span></li>
+            <li><span class="swatch" style="background: var(--lang-other)"></span>CSS / HTML / PHP / SQL / Shell <span class="pct">10.7%</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Tech Stack -->
+      <section id="stack" aria-labelledby="stack-heading">
+        <div class="section-head">
+          <h2 id="stack-heading">Tech Stack</h2>
+          <p class="section-sub">
+            Verified directly from repository manifests and dependencies.
+          </p>
+        </div>
+        <div class="stack-grid">
+          <div class="stack-card">
+            <h3>Languages</h3>
+            <ul class="chips">
+              <li>TypeScript</li>
+              <li>JavaScript</li>
+              <li>Dart</li>
+              <li>Python</li>
+              <li>C++</li>
+              <li>SQL / PLpgSQL</li>
+              <li>Shell / Bash</li>
+              <li>HTML / CSS</li>
+            </ul>
+          </div>
+
+          <div class="stack-card">
+            <h3>Backend &amp; APIs</h3>
+            <ul class="chips">
+              <li>Node.js</li>
+              <li>Express</li>
+              <li>FastAPI</li>
+              <li>Uvicorn</li>
+              <li>Pydantic</li>
+              <li>Socket.IO</li>
+              <li>Zod</li>
+              <li>HTTPX / Axios</li>
+            </ul>
+          </div>
+
+          <div class="stack-card">
+            <h3>Web &amp; Desktop</h3>
+            <ul class="chips">
+              <li>Next.js</li>
+              <li>React</li>
+              <li>Tailwind CSS</li>
+              <li>Vite</li>
+              <li>TanStack Query</li>
+              <li>Redux Toolkit</li>
+              <li>Electron</li>
+            </ul>
+          </div>
+
+          <div class="stack-card">
+            <h3>Mobile (Flutter)</h3>
+            <ul class="chips">
+              <li>Flutter</li>
+              <li>Riverpod</li>
+              <li>Provider</li>
+              <li>GoRouter</li>
+              <li>Drift (SQLite)</li>
+              <li>Hive</li>
+              <li>Dio</li>
+              <li>fl_chart</li>
+              <li>local_auth</li>
+            </ul>
+          </div>
+
+          <div class="stack-card">
+            <h3>Data &amp; Security</h3>
+            <ul class="chips">
+              <li>PostgreSQL</li>
+              <li>Prisma</li>
+              <li>MongoDB / Mongoose</li>
+              <li>SQLite</li>
+              <li>Redis</li>
+              <li>JWT</li>
+              <li>bcrypt / PBKDF2</li>
+              <li>ECDH / AES-256-GCM</li>
+            </ul>
+          </div>
+
+          <div class="stack-card">
+            <h3>DevOps &amp; Tooling</h3>
+            <ul class="chips">
+              <li>Docker</li>
+              <li>GitHub Actions</li>
+              <li>pytest</li>
+              <li>ESLint</li>
+              <li>Git</li>
+              <li>Linux</li>
+              <li>Razorpay</li>
+              <li>Cloudinary</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Connect -->
+      <section id="connect" aria-labelledby="connect-heading">
+        <div class="section-head">
+          <h2 id="connect-heading">Open Source &amp; Links</h2>
+          <p class="section-sub">
+            Code, engineering breakdowns, and direct contact.
+          </p>
+        </div>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/kushkumarkashyap7280">github.com/kushkumarkashyap7280</a>
+          <a class="btn" href="https://www.youtube.com/@sudoinitialize">YouTube @sudoinitialize</a>
+          <a class="btn" href="https://www.npmjs.com/package/kush-e2e">npm / kush-e2e</a>
+          <a class="btn" href="mailto:kushkumarking098765@gmail.com">kushkumarking098765@gmail.com</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="container site-footer">
+      <span>&copy; <span id="year">2026</span> Kush Kumar &middot; @sudoinitialize</span>
+      <div class="footer-links">
+        <a href="https://github.com/kushkumarkashyap7280">GitHub</a>
+        <a href="https://linkedin.com/in/kush-kumar-b10020302">LinkedIn</a>
+        <a href="https://x.com/kkk7280">X</a>
+        <a href="https://instagram.com/sudoinitialize">Instagram</a>
+      </div>
+    </footer>
 
     <script>
       (function () {
