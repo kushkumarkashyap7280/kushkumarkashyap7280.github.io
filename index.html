@@ -1,0 +1,1000 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        const saved = localStorage.getItem("color-scheme");
+        if (saved === "light" || saved === "dark") {
+          document.querySelector('meta[name="color-scheme"]').content = saved;
+        }
+      } catch (_) {}
+    </script>
+    <title>Kush Kumar — Apps, Projects &amp; Backend Engineering</title>
+    <meta
+      name="description"
+      content="Personal hub of Kush Kumar — backend engineer, DevOps enthusiast, and builder of OpenKoin, DigiRoutes, Batiyoun, and more."
+    />
+    <meta property="og:title" content="Kush Kumar" />
+    <meta
+      property="og:description"
+      content="Apps, open-source projects, and backend engineering by Kush Kumar."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://kushkumarkashyap7280.github.io/" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: light-dark(#f7f8fa, #0c0e12);
+        --surface: light-dark(#ffffff, #14171e);
+        --surface-2: light-dark(#eef1f5, #1b2029);
+        --ink: light-dark(#111318, #eef1f5);
+        --ink-muted: light-dark(#525a6a, #9ca5b7);
+        --border: light-dark(#e3e7ee, #242a36);
+        --accent: light-dark(#0f766e, #5eead4);
+        --accent-soft: light-dark(#e6f6f4, #102a2a);
+        --badge-bg: light-dark(#edf1f6, #1e2430);
+        --shadow: light-dark(
+          0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.05),
+          0 1px 2px rgba(0, 0, 0, 0.35), 0 10px 28px rgba(0, 0, 0, 0.28)
+        );
+        --radius: 16px;
+        --max: 1080px;
+      }
+
+      :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+        color-scheme: dark;
+      }
+      :root:has(> head > meta[name="color-scheme"][content="light"]) {
+        color-scheme: light;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.6;
+        min-height: 100dvh;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .container {
+        width: min(100% - 2rem, var(--max));
+        margin-inline: auto;
+      }
+
+      /* Header */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        background: color-mix(in srgb, var(--bg) 84%, transparent);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        min-height: 64px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        font-size: 1rem;
+      }
+
+      .brand-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--accent);
+        display: inline-block;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+      }
+
+      .nav-links a {
+        padding: 0.45rem 0.75rem;
+        border-radius: 999px;
+        font-size: 0.92rem;
+        color: var(--ink-muted);
+        transition: color 0.15s ease, background 0.15s ease;
+      }
+
+      .nav-links a:hover,
+      .nav-links a:focus-visible {
+        color: var(--ink);
+        background: var(--surface-2);
+        outline: none;
+      }
+
+      .theme-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 38px;
+        height: 38px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--ink);
+        cursor: pointer;
+        transition: background 0.15s ease, border-color 0.15s ease;
+      }
+
+      .theme-toggle:hover,
+      .theme-toggle:focus-visible {
+        background: var(--surface-2);
+        border-color: var(--accent);
+        outline: none;
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      /* Toggle icon branching */
+      .icon-to-light {
+        display: none;
+      }
+      .icon-to-dark {
+        display: inline-flex;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not(:has(> head > meta[name="color-scheme"][content="light"]))
+          .icon-to-light {
+          display: inline-flex;
+        }
+        :root:not(:has(> head > meta[name="color-scheme"][content="light"]))
+          .icon-to-dark {
+          display: none;
+        }
+      }
+      :root:has(> head > meta[name="color-scheme"][content="dark"])
+        .icon-to-light {
+        display: inline-flex;
+      }
+      :root:has(> head > meta[name="color-scheme"][content="dark"])
+        .icon-to-dark {
+        display: none;
+      }
+
+      /* Hero */
+      .hero {
+        padding: clamp(3rem, 6vw, 5.25rem) 0 clamp(2rem, 4vw, 3.25rem);
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.3rem 0.75rem;
+        border-radius: 999px;
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: var(--accent);
+        background: var(--accent-soft);
+        margin-bottom: 1.1rem;
+      }
+
+      h1 {
+        margin: 0 0 0.85rem;
+        font-size: clamp(2.15rem, 1.4rem + 3vw, 3.4rem);
+        line-height: 1.08;
+        letter-spacing: -0.035em;
+      }
+
+      .hero-copy {
+        margin: 0 0 1.6rem;
+        max-width: 62ch;
+        color: var(--ink-muted);
+        font-size: clamp(1rem, 0.96rem + 0.35vw, 1.14rem);
+      }
+
+      .social-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.65rem;
+      }
+
+      .pill-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.55rem 0.95rem;
+        border-radius: 999px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        color: var(--ink);
+        transition: border-color 0.15s ease, background 0.15s ease,
+          transform 0.15s ease;
+      }
+
+      .pill-btn:hover,
+      .pill-btn:focus-visible {
+        border-color: var(--accent);
+        background: var(--surface-2);
+        transform: translateY(-1px);
+        outline: none;
+      }
+
+      .pill-btn.primary {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: light-dark(#ffffff, #09201e);
+        font-weight: 600;
+      }
+
+      .pill-btn.primary:hover,
+      .pill-btn.primary:focus-visible {
+        filter: brightness(1.06);
+        background: var(--accent);
+      }
+
+      /* Sections */
+      section {
+        padding: clamp(2rem, 4vw, 3.25rem) 0;
+      }
+
+      .section-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: 1.4rem;
+      }
+
+      h2 {
+        margin: 0;
+        font-size: clamp(1.35rem, 1.1rem + 1vw, 1.75rem);
+        letter-spacing: -0.025em;
+      }
+
+      .section-sub {
+        margin: 0.25rem 0 0;
+        color: var(--ink-muted);
+        font-size: 0.95rem;
+      }
+
+      /* Filters */
+      .filter-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+      }
+
+      .filter-btn {
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--ink-muted);
+        border-radius: 999px;
+        padding: 0.38rem 0.85rem;
+        font-size: 0.85rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.15s ease;
+      }
+
+      .filter-btn:hover,
+      .filter-btn:focus-visible {
+        color: var(--ink);
+        border-color: var(--accent);
+        outline: none;
+      }
+
+      .filter-btn[aria-pressed="true"] {
+        background: var(--accent-soft);
+        color: var(--accent);
+        border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+        font-weight: 600;
+      }
+
+      /* Card grid */
+      .card-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+        gap: 1rem;
+      }
+
+      .card {
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+        gap: 0.75rem;
+        padding: 1.25rem;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        container-type: inline-size;
+        position: relative;
+        transition: border-color 0.15s ease, transform 0.15s ease;
+      }
+
+      .card:has(a.card-link:hover),
+      .card:has(a.card-link:focus-visible) {
+        border-color: var(--accent);
+        transform: translateY(-2px);
+      }
+
+      .card:has(a.card-link:focus-visible) {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      .card header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 0.75rem;
+      }
+
+      .card h3 {
+        margin: 0;
+        font-size: 1.08rem;
+        letter-spacing: -0.015em;
+      }
+
+      .card a.card-link:focus-visible {
+        outline: none;
+      }
+
+      .card a.card-link::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+      }
+
+      .card a:not(.card-link),
+      .card button {
+        position: relative;
+        z-index: 1;
+      }
+
+      .card p {
+        margin: 0;
+        color: var(--ink-muted);
+        font-size: 0.93rem;
+      }
+
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.2rem 0.55rem;
+        border-radius: 999px;
+        font-size: 0.74rem;
+        font-weight: 600;
+        background: var(--badge-bg);
+        color: var(--ink-muted);
+        white-space: nowrap;
+      }
+
+      .tag.live {
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+
+      .card footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        padding-top: 0.4rem;
+        border-top: 1px solid var(--border);
+        font-size: 0.85rem;
+        color: var(--ink-muted);
+      }
+
+      .card-actions {
+        display: inline-flex;
+        gap: 0.65rem;
+      }
+
+      .card-actions a {
+        color: var(--accent);
+        font-weight: 600;
+      }
+
+      .card-actions a:hover {
+        text-decoration: underline;
+      }
+
+      .card[hidden] {
+        display: none;
+      }
+
+      /* About / Stack */
+      .about-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 1rem;
+      }
+
+      .panel {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1.25rem;
+      }
+
+      .panel h3 {
+        margin: 0 0 0.6rem;
+        font-size: 1rem;
+      }
+
+      .panel p {
+        margin: 0;
+        color: var(--ink-muted);
+        font-size: 0.93rem;
+      }
+
+      .chip-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      .chip-list li {
+        padding: 0.28rem 0.65rem;
+        border-radius: 999px;
+        background: var(--badge-bg);
+        font-size: 0.83rem;
+        color: var(--ink);
+      }
+
+      /* Repo list */
+      .repo-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 0.85rem;
+      }
+
+      .repo-item {
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+        padding: 1rem 1.1rem;
+        border-radius: 14px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        transition: border-color 0.15s ease;
+      }
+
+      .repo-item:hover,
+      .repo-item:focus-visible {
+        border-color: var(--accent);
+        outline: none;
+      }
+
+      .repo-item-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        font-weight: 600;
+        font-size: 0.95rem;
+      }
+
+      .repo-item p {
+        margin: 0;
+        font-size: 0.86rem;
+        color: var(--ink-muted);
+      }
+
+      /* Footer */
+      .site-footer {
+        margin-top: 2.5rem;
+        padding: 1.75rem 0 2.5rem;
+        border-top: 1px solid var(--border);
+        color: var(--ink-muted);
+        font-size: 0.88rem;
+      }
+
+      .footer-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+      }
+
+      .footer-row a:hover {
+        color: var(--ink);
+      }
+
+      @media (max-width: 600px) {
+        .nav-links a:not(.keep-mobile) {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-bar">
+        <a class="brand" href="#top">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>Kush Kumar</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#projects">Projects</a>
+          <a href="#about">About</a>
+          <a href="#repos">GitHub</a>
+          <button
+            id="themeToggle"
+            class="theme-toggle"
+            type="button"
+            aria-label="Toggle color theme"
+          >
+            <span class="icon-to-dark" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+              </svg>
+              <span class="sr-only">Switch to dark theme</span>
+            </span>
+            <span class="icon-to-light" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2m-17.07 7.07 1.41-1.41m11.32-11.32 1.41-1.41" />
+              </svg>
+              <span class="sr-only">Switch to light theme</span>
+            </span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top" class="container">
+      <!-- Hero -->
+      <section class="hero">
+        <span class="eyebrow">Delhi · Software Engineer Intern @ Lemantus</span>
+        <h1>Kush Kumar</h1>
+        <p class="hero-copy">
+          I build backend systems, DevOps pipelines, web platforms, and
+          privacy-first Flutter apps. This page links all of my public apps,
+          live sites, and open-source projects in one place.
+        </p>
+        <div class="social-row">
+          <a class="pill-btn primary" href="https://kushkumarkashyap7280.github.io/openkoin/">
+            OpenKoin App
+          </a>
+          <a class="pill-btn" href="https://github.com/kushkumarkashyap7280">
+            GitHub
+          </a>
+          <a class="pill-btn" href="https://linkedin.com/in/kush-kumar-b10020302">
+            LinkedIn
+          </a>
+          <a class="pill-btn" href="https://x.com/kkk7280">
+            X / Twitter
+          </a>
+          <a class="pill-btn" href="https://instagram.com/sudoinitialize">
+            Instagram
+          </a>
+          <a class="pill-btn" href="mailto:kushkumarking098765@gmail.com">
+            Email
+          </a>
+        </div>
+      </section>
+
+      <!-- Featured Projects -->
+      <section id="projects" aria-labelledby="projects-heading">
+        <div class="section-head">
+          <div>
+            <h2 id="projects-heading">Apps &amp; Featured Projects</h2>
+            <p class="section-sub">
+              Mobile apps, web products, and backend tools.
+            </p>
+          </div>
+          <div class="filter-bar" role="group" aria-label="Filter projects">
+            <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All</button>
+            <button class="filter-btn" type="button" data-filter="mobile" aria-pressed="false">Mobile</button>
+            <button class="filter-btn" type="button" data-filter="web" aria-pressed="false">Web</button>
+            <button class="filter-btn" type="button" data-filter="backend" aria-pressed="false">Backend &amp; CLI</button>
+          </div>
+        </div>
+
+        <div class="card-grid" id="projectGrid">
+          <article class="card" data-category="mobile">
+            <header>
+              <h3>
+                <a class="card-link" href="https://kushkumarkashyap7280.github.io/openkoin/">
+                  OpenKoin
+                </a>
+              </h3>
+              <span class="tag live">Live · v0.0.1</span>
+            </header>
+            <p>
+              100% offline-first Android expense manager with daily budgets,
+              people ledger, app lock, receipt vault, and Excel (.xlsx) sync.
+            </p>
+            <footer>
+              <span>Dart · Flutter</span>
+              <span class="card-actions">
+                <a href="https://kushkumarkashyap7280.github.io/openkoin/">Site</a>
+                <a href="https://github.com/kushkumarkashyap7280/openkoin">Code</a>
+              </span>
+            </footer>
+          </article>
+
+          <article class="card" data-category="mobile">
+            <header>
+              <h3>
+                <a class="card-link" href="https://github.com/kushkumarkashyap7280/digiroutes_app">
+                  DigiRoutes App
+                </a>
+              </h3>
+              <span class="tag">Flutter</span>
+            </header>
+            <p>
+              Mobile app for easily saving and sharing locations with exact
+              4&times;4 m precision.
+            </p>
+            <footer>
+              <span>Dart · Flutter</span>
+              <span class="card-actions">
+                <a href="https://github.com/kushkumarkashyap7280/digiroutes_app">Code</a>
+              </span>
+            </footer>
+          </article>
+
+          <article class="card" data-category="web">
+            <header>
+              <h3>
+                <a class="card-link" href="https://github.com/kushkumarkashyap7280/digiroute">
+                  DigiRoute Web
+                </a>
+              </h3>
+              <span class="tag">TypeScript</span>
+            </header>
+            <p>
+              Share exact locations with anyone using a QR code, 10-digit code,
+              or direct link.
+            </p>
+            <footer>
+              <span>TypeScript · Web</span>
+              <span class="card-actions">
+                <a href="https://github.com/kushkumarkashyap7280/digiroute">Code</a>
+              </span>
+            </footer>
+          </article>
+
+          <article class="card" data-category="web">
+            <header>
+              <h3>
+                <a class="card-link" href="https://github.com/kushkumarkashyap7280/batiyoun">
+                  Batiyoun
+                </a>
+              </h3>
+              <span class="tag">TypeScript</span>
+            </header>
+            <p>
+              End-to-end encrypted real-time messaging platform built with
+              Next.js, Node.js, PostgreSQL, MongoDB, and Redis.
+            </p>
+            <footer>
+              <span>Full-Stack · E2EE</span>
+              <span class="card-actions">
+                <a href="https://github.com/kushkumarkashyap7280/batiyoun">Code</a>
+              </span>
+            </footer>
+          </article>
+
+          <article class="card" data-category="web">
+            <header>
+              <h3>
+                <a class="card-link" href="https://github.com/kushkumarkashyap7280/welcona">
+                  Welcona
+                </a>
+              </h3>
+              <span class="tag">TypeScript</span>
+            </header>
+            <p>
+              E-commerce website with payment integration, order management,
+              client management, and notifications.
+            </p>
+            <footer>
+              <span>TypeScript · Web</span>
+              <span class="card-actions">
+                <a href="https://github.com/kushkumarkashyap7280/welcona">Code</a>
+              </span>
+            </footer>
+          </article>
+
+          <article class="card" data-category="web">
+            <header>
+              <h3>
+                <a class="card-link" href="https://github.com/kushkumarkashyap7280/resume-ai">
+                  Resume AI
+                </a>
+              </h3>
+              <span class="tag">TypeScript</span>
+            </header>
+            <p>Web app for creating and improving resumes with AI assistance.</p>
+            <footer>
+              <span>TypeScript · Web</span>
+              <span class="card-actions">
+                <a href="https://github.com/kushkumarkashyap7280/resume-ai">Code</a>
+              </span>
+            </footer>
+          </article>
+
+          <article class="card" data-category="web">
+            <header>
+              <h3>
+                <a class="card-link" href="https://github.com/kushkumarkashyap7280/ashram-store">
+                  Ashram Store
+                </a>
+              </h3>
+              <span class="tag">TypeScript</span>
+            </header>
+            <p>Online storefront built with modern TypeScript web tooling.</p>
+            <footer>
+              <span>TypeScript · Web</span>
+              <span class="card-actions">
+                <a href="https://github.com/kushkumarkashyap7280/ashram-store">Code</a>
+              </span>
+            </footer>
+          </article>
+
+          <article class="card" data-category="backend">
+            <header>
+              <h3>
+                <a class="card-link" href="https://github.com/kushkumarkashyap7280/m-git">
+                  m-git
+                </a>
+              </h3>
+              <span class="tag">Python</span>
+            </header>
+            <p>Lightweight Python CLI utility for working with Git workflows.</p>
+            <footer>
+              <span>Python · CLI</span>
+              <span class="card-actions">
+                <a href="https://github.com/kushkumarkashyap7280/m-git">Code</a>
+              </span>
+            </footer>
+          </article>
+
+          <article class="card" data-category="backend">
+            <header>
+              <h3>
+                <a class="card-link" href="https://github.com/kushkumarkashyap7280/expense-tracker-api">
+                  Expense Tracker API
+                </a>
+              </h3>
+              <span class="tag">Python</span>
+            </header>
+            <p>REST API backend for tracking expenses and categories.</p>
+            <footer>
+              <span>Python · API</span>
+              <span class="card-actions">
+                <a href="https://github.com/kushkumarkashyap7280/expense-tracker-api">Code</a>
+              </span>
+            </footer>
+          </article>
+        </div>
+      </section>
+
+      <!-- About & Stack -->
+      <section id="about" aria-labelledby="about-heading">
+        <div class="section-head">
+          <div>
+            <h2 id="about-heading">About &amp; Stack</h2>
+            <p class="section-sub">
+              Focus areas, tools, and open-source contributions.
+            </p>
+          </div>
+        </div>
+        <div class="about-grid">
+          <div class="panel">
+            <h3>What I do</h3>
+            <p>
+              Backend Engineer (DevOps-focused) and Software Engineer Intern at
+              Lemantus Technologies, working on backend systems and deployments
+              for SaaS products. Final-year B.Voc Software Development student at
+              Ramanujan College. Open-source contributor to Rocket.Chat and
+              git-scm.com.
+            </p>
+          </div>
+          <div class="panel">
+            <h3>Tools &amp; Technologies</h3>
+            <ul class="chip-list">
+              <li>Node.js / Express</li>
+              <li>Next.js / TypeScript</li>
+              <li>FastAPI / Python</li>
+              <li>Flutter / Dart</li>
+              <li>PostgreSQL</li>
+              <li>MongoDB</li>
+              <li>Redis</li>
+              <li>Docker</li>
+              <li>GitHub Actions</li>
+              <li>Bash</li>
+              <li>Azure</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Live Public GitHub Repos -->
+      <section id="repos" aria-labelledby="repos-heading">
+        <div class="section-head">
+          <div>
+            <h2 id="repos-heading">Latest Public Repositories</h2>
+            <p class="section-sub" id="repoStatus">
+              Syncing latest repositories from GitHub…
+            </p>
+          </div>
+          <a class="pill-btn" href="https://github.com/kushkumarkashyap7280?tab=repositories">
+            View all on GitHub
+          </a>
+        </div>
+        <div class="repo-list" id="repoList"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-row">
+        <span>&copy; <span id="year">2026</span> Kush Kumar</span>
+        <span>
+          <a href="https://github.com/kushkumarkashyap7280">GitHub</a>
+          &nbsp;&middot;&nbsp;
+          <a href="https://linkedin.com/in/kush-kumar-b10020302">LinkedIn</a>
+          &nbsp;&middot;&nbsp;
+          <a href="mailto:kushkumarking098765@gmail.com">kushkumarking098765@gmail.com</a>
+        </span>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        document.getElementById("year").textContent = new Date().getFullYear();
+
+        // Two-state color-scheme toggle with system default fallback
+        const meta = document.querySelector('meta[name="color-scheme"]');
+        const toggleBtn = document.getElementById("themeToggle");
+        const mq = window.matchMedia("(prefers-color-scheme: dark)");
+
+        function getSystemScheme() {
+          return mq.matches ? "dark" : "light";
+        }
+        function getRenderedScheme() {
+          const val = meta.content;
+          return val === "dark" || val === "light" ? val : getSystemScheme();
+        }
+        if (toggleBtn) {
+          toggleBtn.addEventListener("click", () => {
+            const target = getRenderedScheme() === "dark" ? "light" : "dark";
+            const sys = getSystemScheme();
+            try {
+              if (target === sys) {
+                localStorage.removeItem("color-scheme");
+                meta.content = "light dark";
+              } else {
+                localStorage.setItem("color-scheme", target);
+                meta.content = target;
+              }
+            } catch (_) {
+              meta.content = target === sys ? "light dark" : target;
+            }
+          });
+        }
+        window.addEventListener("storage", (e) => {
+          if (e.key === "color-scheme") {
+            meta.content =
+              e.newValue === "light" || e.newValue === "dark"
+                ? e.newValue
+                : "light dark";
+          }
+        });
+
+        // Category filter buttons
+        const filterBtns = document.querySelectorAll(".filter-btn");
+        const cards = document.querySelectorAll("#projectGrid .card");
+        filterBtns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const cat = btn.dataset.filter;
+            filterBtns.forEach((b) =>
+              b.setAttribute("aria-pressed", String(b === btn))
+            );
+            cards.forEach((card) => {
+              card.hidden = cat !== "all" && card.dataset.category !== cat;
+            });
+          });
+        });
+
+        // Live GitHub repos list
+        const repoList = document.getElementById("repoList");
+        const repoStatus = document.getElementById("repoStatus");
+        const skip = new Set([
+          "kushkumarkashyap7280",
+          "kushkumarkashyap7280.github.io",
+        ]);
+
+        fetch(
+          "https://api.github.com/users/kushkumarkashyap7280/repos?sort=updated&per_page=18",
+          { headers: { Accept: "application/vnd.github+json" } }
+        )
+          .then((res) => (res.ok ? res.json() : Promise.reject(res.status)))
+          .then((repos) => {
+            const filtered = repos
+              .filter((r) => !r.fork && !r.archived && !skip.has(r.name))
+              .slice(0, 9);
+            repoList.textContent = "";
+            for (const repo of filtered) {
+              const a = document.createElement("a");
+              a.className = "repo-item";
+              a.href = repo.html_url;
+
+              const head = document.createElement("div");
+              head.className = "repo-item-head";
+              const name = document.createElement("span");
+              name.textContent = repo.name;
+              head.appendChild(name);
+              if (repo.language) {
+                const lang = document.createElement("span");
+                lang.className = "tag";
+                lang.textContent = repo.language;
+                head.appendChild(lang);
+              }
+              a.appendChild(head);
+
+              if (repo.description) {
+                const desc = document.createElement("p");
+                desc.textContent = repo.description;
+                a.appendChild(desc);
+              }
+              repoList.appendChild(a);
+            }
+            repoStatus.textContent = `Live from GitHub · ${filtered.length} recently updated public repositories.`;
+          })
+          .catch(() => {
+            repoStatus.textContent =
+              "Featured projects are shown above — visit GitHub for the full list.";
+          });
+      })();
+    </script>
+  </body>
+</html>
